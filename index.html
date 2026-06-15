@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjan & Vinustika – Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FFF8EE;
+  --deep-cream:#FDF6EE;
+  --maroon:#7B1A1A;
+  --gold:#D4AF37;
+  --light-gold:#F0D060;
+  --dark:#3A1A1A;
+  --rose:#C8726A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;background:var(--dark);color:var(--cream);overflow-x:hidden}
+
+/* ═══ PETALS ═══ */
+.petal{position:fixed;pointer-events:none;z-index:999;font-size:1.2rem;animation:petalFall linear infinite;opacity:0}
+@keyframes petalFall{0%{transform:translateY(-30px) rotate(0deg) translateX(0);opacity:.9}50%{transform:translateY(50vh) rotate(180deg) translateX(20px);opacity:.6}100%{transform:translateY(105vh) rotate(360deg) translateX(-10px);opacity:0}}
+
+/* ═══ INTRO ═══ */
+#intro{
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,#3a0a0a 0%,#1a0505 50%,#0d0202 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:200;cursor:pointer;
+  transition:opacity 1s ease;
+}
+#intro.hidden{opacity:0;pointer-events:none}
+
+.temple-doors{
+  display:flex;width:280px;height:320px;position:relative;margin-bottom:2rem;
+  overflow:hidden;
+}
+.door{
+  width:50%;height:100%;
+  background:linear-gradient(135deg,#3a0a0a 0%,#5a1515 40%,#3a0a0a 100%);
+  border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 1.5s cubic-bezier(.4,0,.2,1);
+  position:relative;
+  overflow:hidden;
+}
+.door::before{
+  content:'';position:absolute;inset:8px;
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:2px;
+}
+.door-arch{
+  position:absolute;top:0;left:0;right:0;
+  height:60%;
+  background:radial-gradient(ellipse at top,rgba(212,175,55,.1) 0%,transparent 70%);
+}
+.door-panel{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.door-circle{width:30px;height:30px;border-radius:50%;background:var(--gold);opacity:.7}
+.door.left .door-panel{padding-right:10px}
+.door.right .door-panel{padding-left:10px}
+
+.door-content{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#3a0a0a 0%,#1a0505 100%);
+  opacity:0;transition:opacity 1s ease 0.8s;
+  padding:1rem;
+}
+.door-content.show{opacity:1}
+.temple-doors.open .door.left{transform:perspective(800px) rotateY(-90deg);transform-origin:left center}
+.temple-doors.open .door.right{transform:perspective(800px) rotateY(90deg);transform-origin:right center}
+
+.intro-ganesha{font-size:2.5rem;margin-bottom:.5rem}
+.intro-sivam{font-family:'Noto Serif Tamil',serif;color:var(--gold);font-size:1rem;margin-bottom:.3rem}
+.intro-invite{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:rgba(212,175,55,.7);margin-bottom:1rem}
+.intro-names{font-family:'Great Vibes',cursive;font-size:2.8rem;color:var(--gold);text-align:center;line-height:1.2}
+.intro-amp{font-size:2rem;display:block;line-height:.8}
+.open-btn{
+  margin-top:1.5rem;padding:.8rem 2rem;
+  background:transparent;border:1.5px solid var(--gold);
+  color:var(--gold);font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.2em;
+  cursor:pointer;border-radius:30px;
+  transition:background .3s,color .3s;
+  animation:glowPulse 2s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 8px rgba(212,175,55,.3)}50%{box-shadow:0 0 20px rgba(212,175,55,.7)}}
+.open-btn:hover{background:var(--gold);color:var(--dark)}
+
+/* ═══ MAIN ═══ */
+#main{display:none}
+#main.visible{display:block}
+
+/* ═══ HERO ═══ */
+.hero{
+  background:linear-gradient(180deg,#fdf0e0 0%,#f9dece 50%,#f5c8b0 100%);
+  min-height:100vh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;
+  padding:2rem 1rem 4rem;
+}
+.hero-pattern{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background-image:
+    radial-gradient(circle at 15% 15%,rgba(212,175,55,.1) 0%,transparent 40%),
+    radial-gradient(circle at 85% 85%,rgba(212,175,55,.1) 0%,transparent 40%);
+  pointer-events:none;
+}
+/* Floral corners */
+.floral-corner{position:absolute;font-size:4rem;opacity:.35;pointer-events:none}
+.floral-corner.tl{top:-10px;left:-10px;transform:rotate(0deg)}
+.floral-corner.tr{top:-10px;right:-10px;transform:rotate(90deg)}
+.floral-corner.bl{bottom:-10px;left:-10px;transform:rotate(-90deg)}
+.floral-corner.br{bottom:-10px;right:-10px;transform:rotate(180deg)}
+
+/* Side columns */
+.side-col{
+  position:absolute;top:0;bottom:0;width:18%;
+  display:flex;flex-direction:column;
+}
+.side-col.left{left:0;background:linear-gradient(to right,rgba(200,114,106,.15),transparent)}
+.side-col.right{right:0;background:linear-gradient(to left,rgba(200,114,106,.15),transparent)}
+
+.sivam-text{font-family:'Noto Serif Tamil',serif;color:var(--maroon);font-size:1rem;font-weight:600;margin-bottom:.3rem;text-align:center}
+.hero-ganesha{font-size:3.5rem;margin-bottom:.5rem;filter:drop-shadow(0 2px 8px rgba(123,26,26,.3))}
+.hero-title-tamil{
+  font-family:'Noto Serif Tamil',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--maroon);
+  text-align:center;margin-bottom:.5rem;
+  text-shadow:1px 1px 0 rgba(212,175,55,.3);
+}
+.gold-divider{display:flex;align-items:center;gap:.8rem;width:100%;max-width:280px;margin:.5rem auto}
+.gold-divider::before,.gold-divider::after{content:'';flex:1;height:1px;background:var(--gold)}
+.gold-divider span{color:var(--gold);font-size:.8rem}
+
+/* Garlands */
+.garland-row{display:flex;justify-content:center;gap:60px;margin:.5rem 0;position:relative}
+.garland{display:flex;flex-direction:column;align-items:center;gap:4px}
+.g-bead{width:10px;height:10px;border-radius:50%;background:#E8A020}
+.g-bead.red{background:#CC3333}
+.g-circle{width:22px;height:22px;border-radius:50%;background:#F5C842;border:2px solid #E8A020}
+.g-tassel{width:8px;height:30px;background:linear-gradient(to bottom,#2D7A3A,#1A5E28);border-radius:0 0 4px 4px}
+.g-bell{font-size:1rem}
+
+.hero-names{text-align:center;margin:.5rem 0;position:relative;z-index:2}
+.name-h{font-family:'Great Vibes',cursive;font-size:3.5rem;color:var(--maroon);display:block;line-height:1}
+.amp-h{font-family:'Great Vibes',cursive;font-size:2.2rem;color:var(--maroon);display:block;line-height:1}
+
+.hero-date-label{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:var(--maroon);text-align:center;margin-top:.8rem}
+.hero-date{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--maroon);text-align:center}
+.hero-day{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.2em;color:var(--maroon);text-align:center;margin-bottom:.5rem}
+
+/* ═══ PHOTO SECTION ═══ */
+.photo-section{
+  background:linear-gradient(180deg,#f5c8b0 0%,#fdf0e6 15%,#fdf0e6 85%,#7B1A1A 100%);
+  padding:2rem 1.5rem 4rem;
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;overflow:hidden;
+}
+.photo-heading{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.1rem;color:var(--maroon);text-align:center;margin-bottom:1.5rem;
+}
+.photo-wrap{
+  position:relative;width:100%;max-width:360px;
+  border:3px solid var(--gold);
+  border-radius:4px;overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,.2);
+}
+.photo-wrap img{width:100%;display:block}
+.photo-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 60%,rgba(123,26,26,.3) 100%);
+}
+.photo-flowers-row{display:flex;justify-content:space-between;width:100%;max-width:360px;margin-top:-1rem;font-size:2.5rem;padding:0 .5rem}
+
+/* ═══ COUNTDOWN ═══ */
+.countdown-section{
+  background:#7B1A1A;
+  padding:3rem 1.5rem;
+  position:relative;overflow:hidden;
+}
+.countdown-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.section-heading{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;
+  color:var(--cream);text-align:center;margin-bottom:.3rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-heading::before,.section-heading::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.2)}
+.section-sub{font-family:'Noto Serif Tamil',serif;font-size:.85rem;color:rgba(255,255,255,.6);text-align:center;margin-bottom:2rem}
+
+.lamp-row{display:flex;justify-content:center;align-items:center;gap:2rem;margin-bottom:1.5rem;font-size:2rem}
+.countdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:320px;margin:0 auto 1rem}
+.cd-box{
+  background:var(--deep-cream);border-radius:8px;padding:1.5rem 1rem;text-align:center;
+  position:relative;box-shadow:0 4px 15px rgba(0,0,0,.3);
+}
+.cd-box::before,.cd-box::after{content:'';position:absolute;width:16px;height:16px;border-color:var(--gold);border-style:solid}
+.cd-box::before{top:6px;left:6px;border-width:2px 0 0 2px}
+.cd-box::after{bottom:6px;right:6px;border-width:0 2px 2px 0}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--maroon);display:block;line-height:1}
+.cd-lbl{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.2em;color:#888;margin-top:.3rem}
+.countdown-tagline{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:var(--gold);text-align:center;margin-top:.5rem}
+
+/* ═══ EVENTS ═══ */
+.events-section{
+  background:#7B1A1A;
+  padding:2rem 1.5rem 3rem;
+}
+.event-card{
+  background:var(--deep-cream);border-radius:8px;padding:1.8rem 1.5rem;margin-bottom:1.5rem;
+  position:relative;box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+.event-card::before,.event-card::after{content:'';position:absolute;width:20px;height:20px;border-color:var(--gold);border-style:solid}
+.event-card::before{top:8px;left:8px;border-width:2px 0 0 2px}
+.event-card::after{bottom:8px;right:8px;border-width:0 2px 2px 0}
+.event-num{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:var(--gold);margin-bottom:.4rem}
+.event-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem;color:var(--maroon);margin-bottom:.3rem}
+.event-name-tamil{font-family:'Noto Serif Tamil',serif;font-size:.9rem;color:var(--maroon);margin-bottom:1rem;opacity:.8}
+.event-detail{display:flex;align-items:flex-start;gap:.6rem;font-size:.95rem;color:#5a2020;margin:.4rem 0}
+.event-detail em{font-style:italic;color:var(--rose)}
+.map-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  margin-top:1rem;padding:.5rem 1.2rem;
+  border:1.5px solid #ccc;border-radius:20px;
+  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.1em;
+  color:#5a2020;text-decoration:none;background:transparent;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.map-btn:hover{background:var(--maroon);color:white;border-color:var(--maroon)}
+.cal-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  margin-top:.5rem;margin-left:.5rem;padding:.5rem 1.2rem;
+  border:1.5px solid var(--gold);border-radius:20px;
+  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.1em;
+  color:var(--maroon);text-decoration:none;background:transparent;cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.cal-btn:hover{background:var(--gold);color:var(--dark)}
+
+/* ═══ FAMILY ═══ */
+.family-section{
+  background:var(--deep-cream);padding:3rem 1.5rem;
+}
+.family-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:400px;margin:0 auto}
+.family-card{
+  background:white;border-radius:8px;padding:1.2rem;text-align:center;
+  border:1px solid rgba(212,175,55,.3);
+  box-shadow:0 2px 12px rgba(0,0,0,.08);
+}
+.family-icon{font-size:2rem;margin-bottom:.5rem;display:block}
+.family-label{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.2em;color:var(--gold);margin-bottom:.5rem}
+.family-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--maroon);margin-bottom:.2rem}
+.family-detail{font-size:.8rem;color:#888;line-height:1.6}
+.family-divider{text-align:center;font-size:1.5rem;color:var(--gold);margin:1.5rem 0;letter-spacing:.5rem;grid-column:span 2}
+.family-phone{font-family:'Cinzel',serif;font-size:.7rem;color:var(--maroon);margin-top:.5rem}
+
+/* ═══ TAMIL BLESSING ═══ */
+.blessing-section{
+  background:var(--maroon);padding:3rem 1.5rem;
+  position:relative;overflow:hidden;
+  text-align:center;
+}
+.blessing-section::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 50%,rgba(212,175,55,.08) 0%,transparent 50%),
+    radial-gradient(circle at 80% 50%,rgba(212,175,55,.08) 0%,transparent 50%);
+}
+.blessing-quote{
+  font-family:'Noto Serif Tamil',serif;
+  font-size:1.3rem;font-weight:600;
+  color:var(--gold);
+  line-height:2;position:relative;z-index:1;
+}
+.blessing-deco{font-size:2rem;margin:1rem 0;color:rgba(212,175,55,.5)}
+
+/* ═══ RSVP ═══ */
+.rsvp-section{
+  background:var(--deep-cream);padding:3rem 1.5rem;text-align:center;
+}
+.rsvp-heading{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.8rem;color:var(--maroon);margin-bottom:.5rem}
+.rsvp-sub{font-family:'Noto Serif Tamil',serif;font-size:.85rem;color:#888;margin-bottom:2rem}
+.rsvp-btns{display:flex;flex-direction:column;gap:1rem;max-width:280px;margin:0 auto}
+.btn-whatsapp{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.9rem 1.5rem;background:#25D366;color:white;
+  border-radius:50px;border:none;cursor:pointer;
+  font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.1em;
+  text-decoration:none;transition:opacity .2s;
+}
+.btn-whatsapp:hover{opacity:.9}
+.btn-call{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.9rem 1.5rem;background:transparent;color:var(--maroon);
+  border-radius:50px;border:2px solid var(--maroon);cursor:pointer;
+  font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.1em;
+  text-decoration:none;transition:background .2s,color .2s;
+}
+.btn-call:hover{background:var(--maroon);color:white}
+
+/* ═══ FOOTER ═══ */
+.footer{
+  background:#0d0202;padding:3rem 1.5rem;text-align:center;
+  border-top:1px solid rgba(212,175,55,.2);
+}
+.footer-names{font-family:'Great Vibes',cursive;font-size:2.5rem;color:var(--gold)}
+.footer-date{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.4em;color:rgba(255,255,255,.3);margin-top:.5rem}
+.footer-deco{font-size:1.5rem;color:rgba(212,175,55,.4);margin-top:1rem;letter-spacing:.5rem}
+
+/* ═══ SECTION HEADING IN LIGHT BG ═══ */
+.section-heading-dark{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:2rem;
+  color:var(--maroon);text-align:center;margin-bottom:.3rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.section-heading-dark::before,.section-heading-dark::after{content:'';flex:1;height:1px;background:rgba(123,26,26,.2)}
+.section-sub-dark{font-family:'Noto Serif Tamil',serif;font-size:.85rem;color:#888;text-align:center;margin-bottom:2rem}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- FLOATING PETALS -->
+<div class="petal" style="left:5%;animation-duration:7s;animation-delay:0s">🌸</div>
+<div class="petal" style="left:20%;animation-duration:9s;animation-delay:2s">🌺</div>
+<div class="petal" style="left:40%;animation-duration:6s;animation-delay:1s">🌸</div>
+<div class="petal" style="left:60%;animation-duration:8s;animation-delay:3s">🌺</div>
+<div class="petal" style="left:75%;animation-duration:7.5s;animation-delay:.5s">🌸</div>
+<div class="petal" style="left:90%;animation-duration:6.5s;animation-delay:4s">🌺</div>
+
+<!-- ═══ INTRO SCREEN ═══ -->
+<div id="intro">
+  <div class="temple-doors" id="templeDoors">
+    <div class="door left" id="doorLeft">
+      <div class="door-arch"></div>
+      <div class="door-panel">
+        <div class="door-circle"></div>
+        <div class="door-circle" style="width:20px;height:20px;opacity:.5"></div>
+        <div class="door-circle"></div>
+        <div class="door-circle" style="width:20px;height:20px;opacity:.5"></div>
+        <div class="door-circle"></div>
+      </div>
+    </div>
+    <div class="door right" id="doorRight">
+      <div class="door-arch"></div>
+      <div class="door-panel">
+        <div class="door-circle"></div>
+        <div class="door-circle" style="width:20px;height:20px;opacity:.5"></div>
+        <div class="door-circle"></div>
+        <div class="door-circle" style="width:20px;height:20px;opacity:.5"></div>
+        <div class="door-circle"></div>
+      </div>
+    </div>
+    <div class="door-content" id="doorContent">
+      <div class="intro-ganesha">🐘</div>
+      <p class="intro-sivam">🕉️ சிவமயம்</p>
+      <p class="intro-invite">YOU ARE INVITED</p>
+      <p class="intro-names">
+        Sanjan
+        <span class="intro-amp">&amp;</span>
+        Vinustika
+      </p>
+      <button class="open-btn" onclick="openInvitation()">✨ Open Invitation ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<div id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="floral-corner tl">🌸</div>
+    <div class="floral-corner tr">🌸</div>
+    <div class="floral-corner bl">🌸</div>
+    <div class="floral-corner br">🌸</div>
+    <div class="side-col left"></div>
+    <div class="side-col right"></div>
+
+    <p class="sivam-text reveal">உ &nbsp;சிவமயம்</p>
+    <div class="hero-ganesha reveal">🐘</div>
+    <h1 class="hero-title-tamil reveal">திருமண அழைப்பிதழ்</h1>
+
+    <div class="gold-divider reveal"><span>✦</span></div>
+
+    <!-- Garlands -->
+    <div class="garland-row reveal">
+      <div class="garland">
+        <div class="g-bead red"></div><div class="g-bead"></div><div class="g-bead red"></div>
+        <div class="g-circle"></div>
+        <div class="g-bead"></div><div class="g-bead red"></div><div class="g-bead"></div>
+        <div class="g-circle"></div>
+        <div class="g-tassel"></div>
+        <div class="g-bell">🔔</div>
+      </div>
+      <div class="hero-names">
+        <span class="name-h">Sanjan</span>
+        <span class="amp-h">&amp;</span>
+        <span class="name-h">Vinustika</span>
+      </div>
+      <div class="garland">
+        <div class="g-bead"></div><div class="g-bead red"></div><div class="g-bead"></div>
+        <div class="g-circle"></div>
+        <div class="g-bead red"></div><div class="g-bead"></div><div class="g-bead red"></div>
+        <div class="g-circle"></div>
+        <div class="g-tassel"></div>
+        <div class="g-bell">🔔</div>
+      </div>
+    </div>
+
+    <div class="gold-divider reveal"><span>◆</span></div>
+    <p class="hero-day reveal">SATURDAY</p>
+    <p class="hero-date reveal">June 27, 2026</p>
+    <div class="gold-divider reveal" style="margin-top:.5rem"><span>◆</span></div>
+  </section>
+
+  <!-- PHOTO -->
+  <section class="photo-section">
+    <p class="photo-heading reveal">❤️ Together With Our Families ❤️<br><span style="font-size:.9rem;opacity:.7">We Invite You To Celebrate Our Wedding Day</span></p>
+    <div class="photo-wrap reveal">
+      <div style="
+        width:100%;min-height:380px;
+        background:linear-gradient(135deg,#fdf0e0 0%,#f5dece 50%,#fdf0e0 100%);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:1rem;
+    ">
+        <div style="font-size:5rem;opacity:.4">🤵👰</div>
+        <p style="font-family:'Great Vibes',cursive;font-size:2rem;color:#7B1A1A;opacity:.5">Sanjan &amp; Vinustika</p>
+        <p style="font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.3em;color:#C8726A;opacity:.6">PHOTO COMING SOON</p>
+    </div>
+      <div class="photo-overlay"></div>
+    </div>
+    <div class="photo-flowers-row reveal">
+      <span>🌼🌸</span>
+      <span style="font-family:'Great Vibes',cursive;font-size:1.5rem;color:var(--maroon)">With Love</span>
+      <span>🌸🌼</span>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <h2 class="section-heading reveal">Countdown</h2>
+    <p class="section-sub reveal">திருமண நாள் வரை</p>
+    <div class="lamp-row reveal">🪔 ⏳ 🪔</div>
+    <div class="countdown-grid reveal">
+      <div class="cd-box"><span class="cd-num" id="cd-days">00</span><div class="cd-lbl">Days</div></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><div class="cd-lbl">Hours</div></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><div class="cd-lbl">Minutes</div></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><div class="cd-lbl">Seconds</div></div>
+    </div>
+    <p class="countdown-tagline reveal">TIME UNTIL WE SAY I DO</p>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="events-section">
+    <h2 class="section-heading reveal">Events</h2>
+    <p class="section-sub reveal">நிகழ்வுகள்</p>
+
+    <div class="event-card reveal">
+      <p class="event-num">EVENT · 01</p>
+      <p class="event-name">🛕 Wedding Ceremony</p>
+      <p class="event-name-tamil">திருமண நிகழ்வு</p>
+      <div class="event-detail">📅 <span>SAT, JUNE 27, 2026</span></div>
+      <div class="event-detail">🕐 <em>Muhurtham: 07:00 AM – 09:00 AM</em></div>
+      <div class="event-detail">📍 <span>Veeramunai Sinthayathirai Pillaiyar Kovil</span></div>
+      <div style="margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.3rem">
+        <a class="map-btn" href="https://maps.google.com/?q=Veeramunai+Pillayar+Kovil" target="_blank">📍 View Location</a>
+        <a class="cal-btn" href="data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0ABEGIN:VEVENT%0ASUMMARY:Sanjan%20%26%20Vinustika%20Wedding%0ADTSTART:20260627T013000Z%0ADTEND:20260627T033000Z%0ALOCATION:Veeramunai%20Sinthayathirai%20Pillaiyar%20Kovil%0AEND:VEVENT%0AEND:VCALENDAR" download="wedding.ics">📅 Add to Calendar</a>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <p class="event-num">EVENT · 02</p>
+      <p class="event-name">🎉 Wedding Lunch &amp; Reception</p>
+      <p class="event-name-tamil">மதிய போசன விருந்து</p>
+      <div class="event-detail">📅 <span>SAT, JUNE 27, 2026</span></div>
+      <div class="event-detail">🕐 <em>Following the Wedding Ceremony</em></div>
+      <div class="event-detail">🏨 <span>Swiss Grand Mahal, Veeramunai</span></div>
+      <a class="map-btn" href="https://maps.google.com/?q=Swiss+Grand+Mahal+Veeramunai" target="_blank">📍 Open Maps</a>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.85rem;color:#888;margin-top:.8rem">Your gracious presence and blessings are lovingly requested</p>
+    </div>
+  </section>
+
+  <!-- FAMILY -->
+  <section class="family-section">
+    <h2 class="section-heading-dark reveal">Family Blessings</h2>
+    <p class="section-sub-dark reveal">குடும்பத்தினர்</p>
+    <div class="family-grid reveal">
+      <div class="family-card">
+        <span class="family-icon">👨‍👩‍👦</span>
+        <div class="family-label">GROOM'S FAMILY</div>
+        <div class="family-name">மணமகன் வீட்டார்</div>
+        <div class="family-detail">
+          திரு.திருமதி. தங்கராசா சதாநாயகி<br>
+          மற்றும் குடும்பத்தினர்<br>
+          இல: 142A, தேசிகர் வீதி<br>
+          காரைதீவு-11
+        </div>
+        <div class="family-phone">📞 077 4016057</div>
+      </div>
+      <div class="family-card">
+        <span class="family-icon">👨‍👩‍👧</span>
+        <div class="family-label">BRIDE'S FAMILY</div>
+        <div class="family-name">மணமகள் வீட்டார்</div>
+        <div class="family-detail">
+          திரு.திருமதி. சண்முகநாதன் ரசிகலா<br>
+          மற்றும் குடும்பத்தினர்<br>
+          இல: 152/1A பாடசாலை வீதி<br>
+          வீரமுனை-01
+        </div>
+        <div class="family-phone">📞 077 5023255</div>
+      </div>
+      <div class="family-divider">❦ ❦ ❦</div>
+    </div>
+  </section>
+
+  <!-- BLESSING -->
+  <section class="blessing-section">
+    <div class="blessing-deco reveal">🪔 🌺 🪔</div>
+    <div class="gold-divider reveal"><span>✦</span></div>
+    <p class="blessing-quote reveal">
+      இறைவன் அருளால்<br>
+      இரு இதயங்கள்<br>
+      இன்று ஒன்றாகின்றன
+    </p>
+    <div class="gold-divider reveal" style="margin-top:1.5rem"><span>✦</span></div>
+    <div class="blessing-deco reveal">🌺 💛 🌺</div>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;color:rgba(255,255,255,.5);margin-top:1rem" class="reveal">
+      - இவ்வண்ணம் தங்களின் நல்வரவை இனிதே விரும்பும் -
+    </p>
+  </section>
+
+  
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-deco">🪔 🪷 🪔</div>
+    <p class="footer-names">Sanjan ❤️ Vinustika</p>
+    <p class="footer-date">27 · 06 · 2026</p>
+    <p style="font-family:'Noto Serif Tamil',serif;font-size:.8rem;color:rgba(255,255,255,.3);margin-top:.8rem">நன்றி</p>
+    <div class="footer-deco">🌺 🔔 🌺</div>
+  </footer>
+
+</div>
+
+<script>
+// Countdown
+const weddingDate = new Date("2026-06-27T01:30:00Z");
+function updateCD(){
+  const diff = weddingDate - new Date();
+  if(diff<=0){["days","hours","mins","secs"].forEach(id=>document.getElementById("cd-"+id).textContent="00");return}
+  document.getElementById("cd-days").textContent=String(Math.floor(diff/86400000)).padStart(2,"0");
+  document.getElementById("cd-hours").textContent=String(Math.floor(diff%86400000/3600000)).padStart(2,"0");
+  document.getElementById("cd-mins").textContent=String(Math.floor(diff%3600000/60000)).padStart(2,"0");
+  document.getElementById("cd-secs").textContent=String(Math.floor(diff%60000/1000)).padStart(2,"0");
+}
+updateCD();setInterval(updateCD,1000);
+
+// Intro — show door content after short delay
+setTimeout(()=>{document.getElementById("doorContent").classList.add("show")},600);
+
+function openInvitation(){
+  document.getElementById("templeDoors").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("intro").classList.add("hidden");
+    setTimeout(()=>{
+      document.getElementById("main").classList.add("visible");
+      initReveal();
+    },300);
+  },1200);
+}
+
+function initReveal(){
+  const els=document.querySelectorAll(".reveal");
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");obs.unobserve(e.target)}});
+  },{threshold:.15});
+  els.forEach(el=>obs.observe(el));
+}
+</script>
+</body>
+</html>
